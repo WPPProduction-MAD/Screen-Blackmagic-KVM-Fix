@@ -5,8 +5,8 @@
   <key>Label</key>
   <string>com.Hogarthww.mirror-boot</string>
 
-  <!-- Envía Cmd+F1 a nivel HID desde root, sin GUI ni permisos de Accesibilidad -->
-  <key>ProgramArguments</key>
+  <!-- Sends Cmd+F1 at the HID level from root, without a GUI or Accessibility permissions -->
+<key>ProgramArguments</key>
   <array>
     <string>/bin/zsh</string>
     <string>-c</string>
