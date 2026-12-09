@@ -1,6 +1,6 @@
-// Compila con: swiftc mirror-displays.swift -o mirror-displays
-// Ejecuta como root desde un LaunchDaemon: ./mirror-displays
-// Envía Cmd+F1 (key code 0x7A) a nivel HID, sin necesitar sesión GUI ni permisos de Accesibilidad
+// Compile with: swiftc mirror-displays.swift -o mirror-displays
+// Run as root from a LaunchDaemon: ./mirror-displays
+// Send Cmd+F1 (key code 0x7A) at the HID level, without requiring a GUI session or Accessibility permissions
 
 import CoreGraphics
 import Foundation
@@ -16,5 +16,5 @@ keyUp.flags   = .maskCommand
 keyDown.post(tap: .cghidEventTap)
 keyUp.post(tap: .cghidEventTap)
 
-// Pequeña pausa para asegurar que el evento se procesa
+// A short pause to ensure the event is processed
 Thread.sleep(forTimeInterval: 0.2)
