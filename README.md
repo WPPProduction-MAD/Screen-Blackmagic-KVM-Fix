@@ -1,79 +1,78 @@
-RESUMEN - DUPLICAR PANTALLAS EN LOGIN (MAC STUDIO) HECHO POR DANIEL PASCUAL Y PEDRO DE CABO SIN LA SUPERVISIÓN DE UN ADULTO COMO MANUEL LOPEZ.
-
-
-Problema
-
---> Nuestro login se imprime en otra pantalla (ej. una BlackMagic, una Virtual o una Física) que no podemos ver, por lo que el inicio de sesión se dificulta.
 
 
 
+Problem
 
-Objetivo
+--> Our login screen appears on another monitor (e.g., a BlackMagic, Virtual, or Physical monitor) that we cannot see, making it difficult to log in.
 
-- Duplicar pantallas antes de login (pantalla de autenticación visible).
+Objective
+
+- Duplicate screens before login (visible authentication screen).
 
 
 
 
-Contras encontradas
+Issues Encountered
 
-- Desde el login no se pueden llamar ciertas aplicaciones como DisplayPlacer.
+- Certain applications, such as DisplayPlacer, cannot be launched from the login screen.
 
-- El login o GPOs son muy agresivos y no deja llamar a osascript hasta que no haya una Interfaz gráfica para el usuario.
+- The login process or GPOs are very restrictive and do not allow osascript to be called until a graphical user interface is available.
 
-- El teclado windows no acepta atajos como Command + F1. 
-
-
+- The Windows keyboard does not support shortcuts such as Command + F1. 
 
 
-Solución aplicada
-
-- Se usa un LaunchDaemon de sistema: /Library/LaunchDaemons/com.Hogarthww.mirror-boot.plist
-
-- El daemon ejecuta un binario compilado: /usr/local/scripts/mirror-displays
-
-- El binario envía la combinación Cmd+F1 a nivel HID (root), sin depender de GUI/Accesibilidad.
 
 
-Ficheros de deploy
+Solution Implemented
+
+- A system LaunchDaemon is used: /Library/LaunchDaemons/com.Hogarthww.mirror-boot.plist
+
+- The daemon runs a compiled binary: /usr/local/scripts/mirror-displays
+
+- The binary sends the Cmd+F1 combination at the HID (root) level, without relying on the GUI or Accessibility features.
 
 
-- mirror-displays (binario)
+Deployment files
+
+
+- mirror-displays (binary)
 - com.Hogarthww.mirror-boot.plist
 
 
 
-Nota
+Note
 
 
-- mirror-displays.swift NO es necesario en cliente; solo sirve para recompilar el binario.
+- mirror-displays.swift is NOT required on the client; it is only used to recompile the binary.
 
-Pasos de deploy en cliente
-1) Copiar archivos al cliente (por ejemplo a /tmp):
+Client deployment steps:
+
+1) Copy the files to the client (for example, to /tmp):
    - /tmp/mirror-displays
    - /tmp/com.Hogarthww.mirror-boot.plist
 
-2) Instalar binario:
+2) Install the binary:
    sudo mkdir -p /usr/local/scripts
    sudo mv /tmp/mirror-displays /usr/local/scripts/mirror-displays
    sudo chmod 755 /usr/local/scripts/mirror-displays
 
-3) Instalar daemon:
+3) Install the daemon:
    sudo mv /tmp/com.Hogarthww.mirror-boot.plist /Library/LaunchDaemons/com.Hogarthww.mirror-boot.plist
    sudo chown root:wheel /Library/LaunchDaemons/com.Hogarthww.mirror-boot.plist
    sudo chmod 644 /Library/LaunchDaemons/com.Hogarthww.mirror-boot.plist
 
-4) Cargar/reiniciar servicio:
+4) Start/restart the service:
    sudo launchctl bootout system /Library/LaunchDaemons/com.Hogarthww.mirror-boot.plist 2>/dev/null || true
    sudo launchctl bootstrap system /Library/LaunchDaemons/com.Hogarthww.mirror-boot.plist
 
-5) Verificar:
+5) Verify:
    sudo launchctl print system/com.Hogarthww.mirror-boot | head -n 40
    sudo tail -n 50 /var/log/com.Hogarthww.mirror-boot.stderr.log
    sudo tail -n 50 /var/log/com.Hogarthww.mirror-boot.stdout.log
 
-6) Prueba final:
+6) Final test:
    sudo reboot
 
-Resultado esperado
-- Al arrancar el equipo, la salida de video se duplica en pantalla de login.
+
+Expected result
+When the computer boots up, the video output is duplicated on the login screen.
